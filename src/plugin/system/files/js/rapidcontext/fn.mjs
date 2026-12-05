@@ -360,7 +360,25 @@ export function eq(...values) {
 }
 
 export default {
-    isNil, isNull, isUndefined, isBoolean, isFunction, isNumber, isBigInt,
-    isString, isObject, isError, isDate, isRegExp, isPromise, isArrayLike,
-    isSetLike, isIterable, isTypeOf, isInstanceOf, hasProperty, hasValue, eq
+    isNil,
+    isNull,
+    isUndefined,
+    isBoolean,
+    isFunction,
+    isNumber,
+    isBigInt,
+    isString,
+    isObject,
+    isError,
+    isDate,
+    isRegExp,
+    isPromise,
+    isArrayLike,
+    isSetLike,
+    isIterable,
+    isTypeOf,
+    isInstanceOf,
+    hasProperty,
+    hasValue,
+    eq
 };

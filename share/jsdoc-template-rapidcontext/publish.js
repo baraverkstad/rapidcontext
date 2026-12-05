@@ -88,7 +88,7 @@ function getAncestorLinks(doclet) {
 function hashToLink(doclet, hash) {
     let url;
 
-    if ( !/^(#.+)/.test(hash) ) {
+    if (!/^(#.+)/.test(hash)) {
         return hash;
     }
 
@@ -143,8 +143,7 @@ function updateItemName(item) {
     }
 
     if (attributes && attributes.length) {
-        itemName = util.format( '%s<span class="signature-attributes">%s</span>', itemName,
-            attributes.join(', ') );
+        itemName = util.format('%s<span class="signature-attributes">%s</span>', itemName, attributes.join(', '));
     }
 
     return itemName;
@@ -159,7 +158,7 @@ function buildItemTypeStrings(item) {
 
     if (item && item.type && item.type.names) {
         item.type.names.forEach(name => {
-            types.push( linkto(name, htmlsafe(name)) );
+            types.push(linkto(name, htmlsafe(name)));
         });
     }
 
@@ -170,7 +169,7 @@ function buildAttribsString(attribs) {
     let attribsString = '';
 
     if (attribs && attribs.length) {
-        attribsString = htmlsafe( util.format('(%s) ', attribs.join(', ')) );
+        attribsString = htmlsafe(util.format('(%s) ', attribs.join(', ')));
     }
 
     return attribsString;
@@ -180,7 +179,7 @@ function addNonParamAttributes(items) {
     let types = [];
 
     items.forEach(item => {
-        types = types.concat( buildItemTypeStrings(item) );
+        types = types.concat(buildItemTypeStrings(item));
     });
 
     return types;
@@ -189,7 +188,7 @@ function addNonParamAttributes(items) {
 function addSignatureParams(f) {
     const params = f.params ? addParamAttributes(f.params) : [];
 
-    f.signature = util.format( '%s(%s)', (f.signature || ''), params.join(', ') );
+    f.signature = util.format('%s(%s)', (f.signature || ''), params.join(', '));
 }
 
 function addSignatureReturns(f) {
@@ -218,7 +217,7 @@ function addSignatureReturns(f) {
         returnTypes = addNonParamAttributes(source);
     }
     if (returnTypes.length) {
-        returnTypesString = util.format( ' &rarr; %s{%s}', attribsString, returnTypes.join('|') );
+        returnTypesString = util.format(' &rarr; %s{%s}', attribsString, returnTypes.join('|'));
     }
 
     f.signature = [
@@ -348,7 +347,7 @@ exports.publish = (taffyData, opts, tutorials) => {
     conf.default = conf.default || {};
 
     const templatePath = path.normalize(opts.template);
-    view = new template.Template( path.join(templatePath, 'tmpl') );
+    view = new template.Template(path.join(templatePath, 'tmpl'));
 
     // claim some special filenames in advance, so the All-Powerful Overseer of Filename Uniqueness
     // doesn't try to hand them out later
@@ -413,7 +412,7 @@ exports.publish = (taffyData, opts, tutorials) => {
     // update outdir if necessary, then create outdir
     const packageInfo = ( find({ kind: 'package' }) || [] )[0];
     if (packageInfo && packageInfo.name) {
-        outdir = path.join( outdir, packageInfo.name, (packageInfo.version || '') );
+        outdir = path.join(outdir, packageInfo.name, (packageInfo.version || ''));
     }
     fs.mkPath(outdir);
 
@@ -421,7 +420,7 @@ exports.publish = (taffyData, opts, tutorials) => {
     const fromDir = path.join(templatePath, 'static');
     const staticFiles = fs.statSync(fromDir, { throwIfNoEntry: false }) ? fs.ls(fromDir, 3) : [];
     staticFiles.forEach(fileName => {
-        const toDir = fs.toDir( fileName.replace(fromDir, outdir) );
+        const toDir = fs.toDir(fileName.replace(fromDir, outdir));
 
         fs.mkPath(toDir);
         fs.copyFileSync(fileName, toDir);
@@ -442,7 +441,7 @@ exports.publish = (taffyData, opts, tutorials) => {
             const extraStaticFiles = staticFileScanner.scan([filePath], 10, staticFileFilter);
             extraStaticFiles.forEach(fileName => {
                 const sourcePath = fs.toDir(filePath);
-                const toDir = fs.toDir( fileName.replace(sourcePath, outdir) );
+                const toDir = fs.toDir(fileName.replace(sourcePath, outdir));
 
                 fs.mkPath(toDir);
                 fs.copyFileSync(fileName, toDir);
@@ -451,7 +450,7 @@ exports.publish = (taffyData, opts, tutorials) => {
     }
 
     if (sourceFilePaths.length) {
-        sourceFiles = shortenPaths( sourceFiles, path.commonPrefix(sourceFilePaths) );
+        sourceFiles = shortenPaths(sourceFiles, path.commonPrefix(sourceFilePaths));
     }
     data().each(doclet => {
         let docletPath;
@@ -478,7 +477,7 @@ exports.publish = (taffyData, opts, tutorials) => {
             doclet.id = doclet.name;
         }
 
-        if ( needsSignature(doclet) ) {
+        if (needsSignature(doclet)) {
             addSignatureParams(doclet);
             addSignatureReturns(doclet);
             addAttribs(doclet);
@@ -509,12 +508,21 @@ exports.publish = (taffyData, opts, tutorials) => {
 
     // add template helpers
     Object.assign(view, {
-        find, linkto, resolveAuthorLinks, tutoriallink, outputSourceFiles,
-        htmlsafe, htmltext, htmllist, summarize, highlight, typeLabel
+        find,
+        linkto,
+        resolveAuthorLinks,
+        tutoriallink,
+        outputSourceFiles,
+        htmlsafe,
+        htmltext,
+        htmllist,
+        summarize,
+        highlight,
+        typeLabel
     });
 
     // once for all
-    attachModuleSymbols( find({ longname: { left: 'module:' } }), members.modules );
+    attachModuleSymbols(find({ longname: { left: 'module:' } }), members.modules);
 
     // generate the pretty-printed source files first so other pages can link to them
     if (outputSourceFiles) {

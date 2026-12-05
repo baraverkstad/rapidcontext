@@ -287,8 +287,15 @@ RapidContext.Widget.prototype.setAttrs = function (attrs) {
 RapidContext.Widget.prototype.setStyle = function (styles) {
     const copyStyle = (o, k) => (o[k] = styles[k], o);
     const thisProps = [
-        "width", "height", "zIndex", "z-index",
-        "position", "top", "bottom", "left", "right"
+        "width",
+        "height",
+        "zIndex",
+        "z-index",
+        "position",
+        "top",
+        "bottom",
+        "left",
+        "right"
     ].filter((k) => k in styles);
     const thisStyles = thisProps.reduce(copyStyle, {});
     const otherProps = Object.keys(styles).filter((k) => !thisProps.includes(k));

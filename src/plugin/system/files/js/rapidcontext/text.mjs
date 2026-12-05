@@ -304,6 +304,19 @@ export function unescape(val) {
 }
 
 export default {
-    str, lower, upper, lowerFirst, upperFirst, capitalize, words, lowerCase,
-    upperCase, camelCase, kebabCase, snakeCase, startCase, escape, unescape
+    str,
+    lower,
+    upper,
+    lowerFirst,
+    upperFirst,
+    capitalize,
+    words,
+    lowerCase,
+    upperCase,
+    camelCase,
+    kebabCase,
+    snakeCase,
+    startCase,
+    escape,
+    unescape
 };
