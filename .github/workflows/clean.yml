@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
   schedule:
     # Run every Sunday at 06:00 UTC
-    - cron: '6 0 * * 0'
+    - cron: '0 6 * * 0'
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
 
     permissions:
+      contents: read
       packages: write
 
     steps:
@@ -20,11 +21,12 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           validate: true
 
-      - name: Delete Maven snapshots (except latest)
-        uses: actions/delete-package-versions@v5
+      - name: Checkout
+        uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          package-name: org.rapidcontext.rapidcontext-api
-          package-type: maven
-          min-versions-to-keep: 1
-          ignore-versions: '^\d+(\.\d+)*$'
+          persist-credentials: false
+
+      - name: Delete Maven snapshots (except latest)
+        run: .github/scripts/cleanup-maven-snapshots.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
