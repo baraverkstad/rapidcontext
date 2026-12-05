@@ -16,7 +16,7 @@ package org.rapidcontext.app.plugin.jdbc;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.io.StringReader;
+import java.io.Reader;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
@@ -473,7 +473,7 @@ public class JdbcChannel extends Channel {
             for (int i = 0; params != null && i < params.size(); i++) {
                 Object obj = params.get(i);
                 if (obj instanceof String s && s.length() > 255) {
-                    stmt.setCharacterStream(i + 1, new StringReader(s), s.length());
+                    stmt.setCharacterStream(i + 1, Reader.of(s), s.length());
                 } else {
                     stmt.setObject(i + 1, obj);
                 }

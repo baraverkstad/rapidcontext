@@ -17,7 +17,7 @@ package org.rapidcontext.core.data;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
-import java.io.StringReader;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Map;
@@ -105,7 +105,7 @@ public final class XmlSerializer {
             // prevent xxe: https://rules.sonarsource.com/java/RSPEC-2755
             factory.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
             factory.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-            XMLEventReader reader = factory.createXMLEventReader(new StringReader(xml));
+            XMLEventReader reader = factory.createXMLEventReader(Reader.of(xml));
             while (reader.hasNext() && !reader.peek().isStartElement()) {
                 reader.nextEvent();
             }

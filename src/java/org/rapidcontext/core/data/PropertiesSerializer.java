@@ -21,7 +21,6 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.Reader;
-import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Date;
@@ -114,7 +113,7 @@ public final class PropertiesSerializer {
      * @throws IOException if an error occurred while reading
      */
     public static Object unserialize(String text) throws IOException {
-        try (StringReader r = new StringReader(text)) {
+        try (Reader r = Reader.of(text)) {
             return unserialize(r, text.lines());
         }
     }
