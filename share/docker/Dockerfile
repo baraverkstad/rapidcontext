@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 ARG VERSION
 ADD rapidcontext-${VERSION}.zip /opt/
 RUN apk --no-cache --quiet upgrade && \
