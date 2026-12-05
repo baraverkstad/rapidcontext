@@ -11,7 +11,7 @@
     "@highlightjs/cdn-assets": "11.11.1",
     "crypto-js": "4.2.0",
     "jquery": "3.7.1",
-    "marked": "18.0.5",
+    "marked": "18.4.0",
     "mermaid": "^11.16.0"
   },
   "devDependencies": {
