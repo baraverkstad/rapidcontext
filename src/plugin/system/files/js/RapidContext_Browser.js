@@ -212,8 +212,8 @@
         // "URL.canParse",
         // "URL.parse",
         // "structuredClone",
-        { test: "HTMLScriptElement.supports('module') || null", name: "ES module (script element, modern test)" },
-        // { test: "HTMLScriptElement.supports('importmap') || null", name: "ES module import maps", },
+        { test: "HTMLScriptElement.supports('module')", name: "ES module (script element, modern test)" },
+        // { test: "HTMLScriptElement.supports('importmap')", name: "ES module import maps", },
         { test: "class Test { static { 1; } }; true", name: "static class initialization block" },
         // { test: "'unicodeSets' in RegExp.prototype", name: "regexp unicodeSets" },
         "selector(:has(*))",
@@ -243,7 +243,8 @@
 
     /**
      * Checks for browser support for one or more specified APIs. Supports
-     * checking JavaScript APIs, JavaScript syntax and CSS support.
+     * checking JavaScript APIs, JavaScript syntax and CSS support. JavaScript
+     * expressions must evaluate to a truthy value.
      *
      * @param {...(string|Object|Array)} feature one or more features to check
      * @return {boolean} `true` if supported, or `false` otherwise
@@ -272,8 +273,7 @@
         function checkEval(code) {
             try {
                 /* eslint no-eval: "off" */
-                var val = eval(code);
-                return val !== undefined && val !== null;
+                return !!eval(code);
             } catch (ignore) {
                 return false;
             }
