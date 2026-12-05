@@ -172,7 +172,12 @@ RapidContext.App.startApp = function (app, container) {
         const xmlLoader = /\.xml$/i.test(res.url) ? RapidContext.App.loadXML : null;
         switch (res.type) {
         case "code": return RapidContext.App.loadScript(res.url);
-        case "module": return import(url).then((mod) => mod.default ?? mod.create);
+        case "module": return import(url).then(
+            (mod) => mod.default ?? mod.create,
+            (err) => {
+                throw new Error(`Failed to load module ${url}`, { cause: err });
+            }
+        );
         case "style": return RapidContext.App.loadStyles(res.url);
         case "ui": return RapidContext.App.loadXML(res.url);
         case "data": return (jsonLoader ?? xmlLoader ?? RapidContext.App.loadText)(res.url);

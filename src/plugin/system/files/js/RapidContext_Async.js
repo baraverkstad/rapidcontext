@@ -281,7 +281,7 @@
             el.onerror = function (err) {
                 const url = el.src ?? el.href;
                 el = el.onload = el.onerror = null;
-                reject(new URIError(`failed to load: ${url}`, url));
+                reject(new URIError(`failed to load: ${url}`, { cause: err }));
             };
             Object.assign(el, attrs);
             parent?.append(el);

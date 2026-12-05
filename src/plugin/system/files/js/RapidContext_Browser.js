@@ -72,6 +72,7 @@
         "HTMLSlotElement",
         "JSON.parse",
         "JSON.stringify",
+        "Map",
         "Math.imul",
         "Node.prototype.contains",
         "NodeList.prototype.forEach",

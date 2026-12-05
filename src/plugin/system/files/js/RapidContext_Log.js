@@ -406,17 +406,12 @@
                 return String(val);
             }
         } else if (val instanceof Error) {
-            const parts = [val.toString()];
-            if (val.stack) {
-                const stack = String(val.stack).trim()
-                    .replace(`${val.toString()}\n`, "")
-                    .replace(/https?:.*\//g, "")
-                    .replace(/\?[^:\s]+:/g, ":")
-                    .replace(/@(.*)/mg, " ($1)")
-                    .replace(/^(\s+at\s+)?/mg, "    at ");
-                parts.push("\n", stack);
-            }
-            return parts.join("");
+            const chain = new Map();
+            do {
+                chain.set(val, _stringifyError(val));
+                val = val.cause;
+            } while (val instanceof Error && !chain.has(val));
+            return Array.from(chain.values()).join("\n↳ ");
         } else if (val && (val.nodeType === 1 || val.nodeType === 9)) {
             const el = val.documentElement || val.document || val;
             const xml = el.outerHTML || el.outerXML || el.xml || String(el);
@@ -425,6 +420,17 @@
         } else {
             return String(val);
         }
+    }
+
+    function _stringifyError(err) {
+        const message = err.toString();
+        const stack = err.stack && String(err.stack).trim()
+            .replace(`${message}\n`, "")
+            .replace(/https?:.*\//g, "")
+            .replace(/\?[^:\s]+:/g, ":")
+            .replace(/@(.*)/mg, " ($1)")
+            .replace(/^(\s+at\s+)?/mg, "    at ");
+        return stack ? `${message}\n${stack}` : message;
     }
 
     // Create namespaces
