@@ -20,7 +20,7 @@
     /* eslint no-var: "off", prefer-template: "off" */
 
     /**
-     * List of all required browser features (ie. Chrome 86+, Firefox 80+, Safari 14+).
+     * List of all required browser features (ie. Chrome 93+, Edge 93+, Firefox 92+, Safari 15+).
      *
      * @name REQUIRED
      * @memberof RapidContext.Browser
@@ -57,6 +57,7 @@
         "DOMTokenList.prototype.toggle",
         "Element.prototype.after",
         "Element.prototype.append",
+        "Element.prototype.attachShadow",
         "Element.prototype.before",
         "Element.prototype.closest",
         "Element.prototype.matches",
@@ -119,6 +120,7 @@
         "console.info",
         "console.log",
         "console.warn",
+        "customElements.define",
         "document.querySelectorAll",
         "fetch",
         "localStorage.getItem",
@@ -160,6 +162,7 @@
         { test: "var a = null; a ??= true; a", name: "nullish assignment operator (??=)" },
         { test: "class Test { a; b = 123; static c = true; }; Test.c", name: "public class fields" },
         { test: "class Test { #a; #b = 123; static #c = 0; }; true", name: "private class fields" },
+        { test: "new Error('test', { cause: true }).cause", name: "error cause property" },
         "--variable-name: #fff",
         "display: flex",
         "appearance: none",
@@ -175,22 +178,29 @@
      * @constant
      */
     var OPTIONAL = [
+        // "AbortSignal.any",
+        // "AbortSignal.timeout",
+        // "Array.fromAsync",
         "Array.prototype.at",
         "Array.prototype.findLast",
         "Array.prototype.findLastIndex",
-        // "Array.prototype.toReversed",
-        // "Array.prototype.toSorted",
-        // "Array.prototype.toSpliced",
-        // "Array.prototype.with",
-        "Element.prototype.attachShadow",
+        "Array.prototype.toReversed",
+        "Array.prototype.toSorted",
+        "Array.prototype.toSpliced",
+        "Array.prototype.with",
+        // "CSSStyleSheet.prototype.replaceSync",
         // "Element.prototype.checkVisibility",
-        // "Element.prototype.scrollIntoView",
+        "Element.prototype.scrollIntoView",
         "HTMLDialogElement",
-        // "HTMLScriptElement.supports",
+        // "HTMLElement.prototype.showPopover",
+        "HTMLScriptElement.supports",
+        // "Iterator.from",
         // "Map.groupBy",
         // "Object.groupBy",
         "Object.hasOwn",
+        // "Promise.try",
         // "Promise.withResolvers",
+        // "RegExp.escape",
         // unicodeSets
         // "Set.prototype.difference",
         // "Set.prototype.intersection",
@@ -199,13 +209,15 @@
         // "Set.prototype.isSupersetOf",
         // "Set.prototype.union",
         // "Temporal",
-        "customElements.define",
-        // { test: "HTMLScriptElement.supports('module')", name: "ES module (script element, modern test)", },
-        // { test: "HTMLScriptElement.supports('importmap')", name: "ES module import maps", },
-        { test: "new Error('test', { cause: true }).cause", name: "error cause property" },
+        // "URL.canParse",
+        // "URL.parse",
+        // "structuredClone",
+        { test: "HTMLScriptElement.supports('module') || null", name: "ES module (script element, modern test)" },
+        // { test: "HTMLScriptElement.supports('importmap') || null", name: "ES module import maps", },
         { test: "class Test { static { 1; } }; true", name: "static class initialization block" },
         // { test: "'unicodeSets' in RegExp.prototype", name: "regexp unicodeSets" },
         "selector(:has(*))",
+        // "container-type: inline-size",
         // "color: color-mix(in srgb, #000, #fff)",
         // "line-clamp: 3",
         // "user-select: none",

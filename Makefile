@@ -6,6 +6,7 @@ TAG     := $(or $(VERSION),latest)
 ARCH    := linux/amd64,linux/arm64
 MAKE    := $(MAKE) --no-print-directory
 MAVEN   := mvn --batch-mode --no-transfer-progress
+BROWSER := chrome93,edge93,firefox92,safari15
 
 define FOREACH
     for DIR in src/plugin/*/; do \
@@ -47,7 +48,7 @@ setup-npm:
 	npm list
 	echo "require('./node_modules/crypto-js/md5.js'); module.exports = require('./node_modules/crypto-js/core.js');" | \
 		npx esbuild --bundle --minify \
-		--platform=browser --target=chrome86,firefox80,safari14 \
+		--platform=browser --target=$(BROWSER) \
 		--outfile=src/plugin/system/files/js/crypto-js-md5-$(CRYPTOJS_VER).min.js \
 		--global-name=CryptoJS --format=iife
 	sed '/sourceMappingURL/d' node_modules/jquery/dist/jquery.min.js > \
@@ -100,7 +101,7 @@ build-plugins:
 	rm -rf plugin/ src/plugin/system/files/js/rapidcontext.*.min.*
 	mkdir -p plugin/
 	npx esbuild --bundle --minify \
-		--platform=browser --target=chrome86,firefox80,safari14 \
+		--platform=browser --target=$(BROWSER) \
 		--outfile=src/plugin/system/files/js/rapidcontext.$(VER).min.js \
 		--sourcemap \
 		src/plugin/system/files/js/rapidcontext/index.mjs
