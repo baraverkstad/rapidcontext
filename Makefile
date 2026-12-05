@@ -68,7 +68,9 @@ setup-npm:
 		src/plugin/help/files/app/help/mermaid-$(MERMAID_VER).min.js
 
 setup-maven:
-	$(MAVEN) -Drevision=$(VER) dependency:tree dependency:copy-dependencies -Dmdep.useSubDirectoryPerScope=true
+	$(MAVEN) dependency:tree dependency:copy-dependencies \
+		-Drevision=$(VER) \
+		-Dmdep.useSubDirectoryPerScope=true
 	cp target/dependency/compile/*.jar lib/
 	cp target/dependency/test/*.jar test/lib/
 	cp target/dependency/runtime/mariadb-*.jar src/plugin/jdbc/lib
@@ -236,10 +238,24 @@ run-docker: build package
 # List outdated external dependencies
 outdated:
 	@echo --== node/npm dependencies ==--
-	npm outdated || true
+	@npm outdated || true
 	@echo
 	@echo --== maven dependencies ==--
-	$(MAVEN) -Drevision=$(VER) versions:display-dependency-updates || true
+	@mkdir -p target
+	@$(MAVEN) versions:display-dependency-updates \
+		--quiet \
+		-Drevision=$(VER) \
+		-Dversions.outputFile=target/dependency-updates.txt \
+		-Dversions.overwriteOutput=true
+	@cat target/dependency-updates.txt
+	@echo --== container image ==--
+	@grep '^FROM ' share/docker/Dockerfile
+	@echo
+	@echo --== github actions ==--
+	@grep '"X-GitHub-Api-Version"' .github/scripts/*.py | \
+		sed -E 's/^[[:space:]]*/  /' | sort -u
+	@grep -h '^[[:space:]]*uses:' .github/workflows/*.yml | \
+		sed -E 's/^[[:space:]]*uses:[[:space:]]*/  /' | sort -u
 
 
 shell: build
