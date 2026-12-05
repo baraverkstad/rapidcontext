@@ -80,7 +80,7 @@ build: build-java build-plugins
 build-java:
 	rm -rf classes/ lib/rapidcontext-*.jar
 	mkdir -p classes/
-	javac -d "classes" -classpath "lib/*" --release 21 \
+	javac -d "classes" -classpath "lib/*" --release 25 \
 		-sourcepath "src/java" \
 		-g -deprecation \
 		-Xlint:all,-path,-serial \
@@ -120,7 +120,7 @@ doc: doc-java doc-js
 
 doc-java:
 	find doc/java -mindepth 1 -not -name "topics.json" -delete
-	javadoc -quiet -d "doc/java" -classpath "lib/*" --release 21 \
+	javadoc -quiet -d "doc/java" -classpath "lib/*" --release 25 \
 		-sourcepath "src/java" -subpackages "org.rapidcontext" \
 		-group "Application Layer" "org.rapidcontext.app:org.rapidcontext.app.*" \
 		-group "Core Library Layer" "org.rapidcontext.core:org.rapidcontext.core.*" \
@@ -167,7 +167,7 @@ test-java-integration: test-java-compile
 test-java-compile:
 	rm -rf test/classes/ tmp/test/
 	mkdir -p test/classes/ tmp/test/
-	javac -d "test/classes" -classpath "lib/*:test/lib/*" --release 21 \
+	javac -d "test/classes" -classpath "lib/*:test/lib/*" --release 25 \
 		-sourcepath "test/src/java" \
 		-g -deprecation \
 		-Xlint:all,-path,-serial \

@@ -47,7 +47,7 @@ else
         fi
     done
     if [[ "$JAVA_HOME" == "" ]] ; then
-        echo "ERROR: Failed to find java 21 or higher." >&2
+        echo "ERROR: Failed to find java 25 or higher." >&2
         exit 1
     fi
     JAVA=$JAVA_HOME/bin/java

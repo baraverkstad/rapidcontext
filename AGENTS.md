@@ -21,7 +21,7 @@
 - **API docs:** Javadoc/JSDoc in public APIs, never in test code
 - **Variables:** short but descriptive; single-char for loops, etc
 - **Code flow:** minimal ceremony, no factory patterns
-- **Java:** Java 21; prefer standard Java APIs over Apache Commons
+- **Java:** Java 25; prefer standard Java APIs over Apache Commons
 - **JS:**  ongoing migration to ESM modules (`.mjs`)
 
 ## Constraints

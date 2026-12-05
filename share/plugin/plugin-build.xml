@@ -71,7 +71,7 @@
     <javac srcdir="src"
            destdir="classes"
            classpathref="build.classpath"
-           release="21"
+           release="25"
            debug="on"
            deprecation="on"
            includeantruntime="off">
