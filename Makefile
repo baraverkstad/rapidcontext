@@ -7,6 +7,15 @@ ARCH    := linux/amd64,linux/arm64
 MAKE    := $(MAKE) --no-print-directory
 MAVEN   := mvn --batch-mode --no-transfer-progress
 BROWSER := chrome93,edge93,firefox92,safari15
+LABEL = @label() { \
+	    if [ -t 1 ]; then \
+	        printf '\n\033[38;5;57m─\033[38;5;93m─\033[38;5;129m─ \033[38;5;165m✦\033[0m'; \
+	        printf ' \033[1;38;2;255;255;255m%s\033[0m ' "$${*}"; \
+	        printf '\033[38;5;39m✦ \033[38;5;33m─\033[38;5;27m─\033[38;5;21m─\033[0m\n'; \
+	    else \
+	        printf '\n─── ✦ %s ✦ ───\n' "$${*}"; \
+	    fi; \
+}; label
 
 define FOREACH
     for DIR in src/plugin/*/; do \
@@ -15,15 +24,15 @@ define FOREACH
 endef
 
 all:
-	@echo '🌈 Makefile commands'
+	$(LABEL) Makefile commands 🌈
 	@grep -E -A 1 '^#' Makefile | awk 'BEGIN { RS = "--\n"; FS = "\n" }; { sub("#+ +", "", $$1); sub(":.*", "", $$2); printf " · make %-18s- %s\n", $$2, $$1}'
-	@echo
-	@echo '🚀 Release builds'
+	$(LABEL) Release builds 🚀
 	@echo ' · make VERSION=v2022.08 clean setup doc build test package publish'
 
 
 # Cleanup intermediary files
 clean:
+	$(LABEL) Cleaning build files
 	rm -rf package-lock.json node_modules/ \
 		classes/ test/classes/ lib/*.jar test/lib/*.jar plugin/ target/ \
 		src/plugin/system/files/js/*.min.* \
@@ -44,6 +53,7 @@ setup-npm: HIGHLIGHT_VER=$(shell node -p "require('./package.json').dependencies
 setup-npm: MARKED_VER=$(shell node -p "require('./package.json').dependencies.marked")
 setup-npm: MERMAID_VER=$(shell node -p "require('./package.json').dependencies.mermaid")
 setup-npm:
+	$(LABEL) Setting up node/npm dependencies
 	npm install --omit=optional
 	npm list
 	echo "require('./node_modules/crypto-js/md5.js'); module.exports = require('./node_modules/crypto-js/core.js');" | \
@@ -68,6 +78,7 @@ setup-npm:
 		src/plugin/help/files/app/help/mermaid-$(MERMAID_VER).min.js
 
 setup-maven:
+	$(LABEL) Setting up Maven dependencies
 	$(MAVEN) dependency:tree dependency:copy-dependencies \
 		-Drevision=$(VER) \
 		-Dmdep.useSubDirectoryPerScope=true
@@ -81,6 +92,7 @@ setup-maven:
 build: build-java build-plugins
 
 build-java:
+	$(LABEL) Building Java
 	rm -rf classes/ lib/rapidcontext-*.jar
 	mkdir -p classes/
 	javac -d "classes" -classpath "lib/*" --release 25 \
@@ -100,6 +112,7 @@ build-java:
 
 build-plugins: CLASSPATH=$(wildcard $(PWD)/lib/rapidcontext-*.jar)
 build-plugins:
+	$(LABEL) Building plug-ins
 	rm -rf plugin/ src/plugin/system/files/js/rapidcontext.*.min.*
 	mkdir -p plugin/
 	npx esbuild --bundle --minify \
@@ -108,7 +121,7 @@ build-plugins:
 		--sourcemap \
 		src/plugin/system/files/js/rapidcontext/index.mjs
 	$(call FOREACH,all)
-	@echo
+	$(LABEL) Assembling plug-ins
 	cp src/plugin/*/*.plugin plugin/
 	for FILE in plugin/*.plugin ; do mv $$FILE $${FILE%-$(VER).plugin}.plugin ; done
 	mkdir -p plugin/local/
@@ -122,6 +135,7 @@ doc: doc-java doc-js
 	cd doc/ && zip -rq9 ../doc.zip .
 
 doc-java:
+	$(LABEL) Generating Java documentation
 	find doc/java -mindepth 1 -not -name "topics.json" -delete
 	javadoc -quiet -d "doc/java" -classpath "lib/*" --release 25 \
 		-sourcepath "src/java" -subpackages "org.rapidcontext" \
@@ -133,6 +147,7 @@ doc-java:
 		-Xdoclint:all
 
 doc-js:
+	$(LABEL) Generating JavaScript documentation
 	rm -rf doc/js/
 	mkdir -p doc/js/
 	npx jsdoc -c .jsdoc.json -t share/jsdoc-template-rapidcontext/ -d doc/js/ -r src/plugin/system/files/js/
@@ -144,22 +159,27 @@ doc-js:
 test: test-css test-html test-js test-java-unit test-java-integration
 
 test-css:
+	$(LABEL) Checking CSS
 	npx stylelint 'src/plugin/*/files/**/*.css' 'share/**/*.css' '!**/*.min.css' '!src/plugin/help/files/doc/external/**'
 
 test-html:
+	$(LABEL) Checking HTML
 	npx html-validate 'doc/*.html' 'src/plugin/*/files/index.tmpl'
 
 test-js:
+	$(LABEL) Checking and testing JavaScript
 	npx eslint --fix
 	node --import ./test/src/js/loader.mjs --test 'test/**/*.test.mjs'
 
 test-java-unit: test-java-compile
+	$(LABEL) Running Java unit tests
 	java -classpath "lib/*:test/lib/*:test/classes:test/src/java" \
 		-Djava.util.logging.config.file=test/lib/logging.properties \
 		org.junit.runner.JUnitCore $(shell cat test/classes/unit-test.lst)
 
 test-java-integration: LOCAL_DIR=tmp/integration
 test-java-integration: test-java-compile
+	$(LABEL) Running Java integration tests
 	rm -rf $(LOCAL_DIR)
 	mkdir -p $(LOCAL_DIR)
 	cp -r test/integration/* $(LOCAL_DIR)/
@@ -168,6 +188,7 @@ test-java-integration: test-java-compile
 		org.junit.runner.JUnitCore $(shell cat test/classes/integration-test.lst)
 
 test-java-compile:
+	$(LABEL) Compiling Java tests
 	rm -rf test/classes/ tmp/test/
 	mkdir -p test/classes/ tmp/test/
 	javac -d "test/classes" -classpath "lib/*:test/lib/*" --release 25 \
@@ -186,6 +207,7 @@ test-java-compile:
 
 # Package for distribution
 package:
+	$(LABEL) Packaging distribution
 	rm -rf tmp/rapidcontext-*/ rapidcontext-2*.zip
 	mkdir -p tmp/rapidcontext-$(VER)/
 	cp -r *.md bin lib plugin share tmp/rapidcontext-$(VER)/
@@ -196,7 +218,7 @@ package:
 publish: publish-docker publish-maven
 
 publish-docker: package
-	@echo "📦 Publishing to Docker repository..."
+	$(LABEL) Publishing to Docker repository 📦
 	rm -rf tmp/docker/
 	mkdir -p tmp/docker/
 	cp -r share/docker/* tmp/docker/
@@ -204,7 +226,7 @@ publish-docker: package
 	cd tmp/docker && docker buildx build . -t $(REPO):$(TAG) --build-arg VERSION=$(VER) --platform $(ARCH) --push
 
 publish-maven:
-	@echo "📦 Publishing to Maven repository..."
+	$(LABEL) Publishing to Maven repository 📦
 	$(MAVEN) deploy:deploy-file \
 		-DgroupId=org.rapidcontext \
 		-DartifactId=rapidcontext-api \
@@ -222,12 +244,14 @@ run: BUILTINS=$(shell cd plugin && ls *.plugin)
 run: JAVA_LOGGING="-Djava.util.logging.config.file=lib/logging.properties"
 run: JETTY_PARAMS="-Dorg.eclipse.jetty.server.Request.maxFormContentSize=1000000"
 run: build
+	$(LABEL) Starting local development server
 	mkdir -p tmp/run/
 	rm -f $(BUILTINS:%=tmp/run/plugin/%)
 	JAVA_TOOL_OPTIONS="$(JAVA_LOGGING) $(JETTY_PARAMS)" \
 		java -jar lib/rapidcontext-$(VER).jar --server --port 8080 --local tmp/run
 
 run-docker: build package
+	$(LABEL) Starting Docker development server
 	mkdir -p tmp/docker/
 	cp -r share/docker/* tmp/docker/
 	cp rapidcontext-$(VER).zip tmp/docker/
@@ -237,10 +261,9 @@ run-docker: build package
 
 # List outdated external dependencies
 outdated:
-	@echo --== node/npm dependencies ==--
+	$(LABEL) node/npm dependencies
 	@npm outdated || true
-	@echo
-	@echo --== maven dependencies ==--
+	$(LABEL) Maven dependencies
 	@mkdir -p target
 	@$(MAVEN) versions:display-dependency-updates \
 		--quiet \
@@ -248,10 +271,9 @@ outdated:
 		-Dversions.outputFile=target/dependency-updates.txt \
 		-Dversions.overwriteOutput=true
 	@cat target/dependency-updates.txt
-	@echo --== container image ==--
+	$(LABEL) Container image
 	@grep '^FROM ' share/docker/Dockerfile
-	@echo
-	@echo --== github actions ==--
+	$(LABEL) GitHub Actions
 	@grep '"X-GitHub-Api-Version"' .github/scripts/*.py | \
 		sed -E 's/^[[:space:]]*/  /' | sort -u
 	@grep -h '^[[:space:]]*uses:' .github/workflows/*.yml | \
