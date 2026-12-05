@@ -283,7 +283,7 @@ public final class BinaryUtil {
     public static byte[] decodeBase64(String data) {
         try {
             return (data == null) ? null : Base64.getUrlDecoder().decode(data);
-        } catch (Exception e) {
+        } catch (Exception _) {
             return null;
         }
     }

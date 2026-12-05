@@ -110,14 +110,14 @@ public final class PluginManager {
         try {
             createStorage(SYSTEM_PLUGIN);
             loadOverlay(SYSTEM_PLUGIN);
-        } catch (PluginException ignore) {
+        } catch (PluginException _) {
             // Error already logged, ignored here
         }
         initStorages(pluginDir);
         initStorages(builtinDir);
         try {
             loadOverlay(LOCAL_PLUGIN);
-        } catch (PluginException ignore) {
+        } catch (PluginException _) {
             // Error already logged, ignored here
         }
     }
@@ -136,7 +136,7 @@ public final class PluginManager {
             if (id != null && !isAvailable(id)) {
                 try {
                     createStorage(id);
-                } catch (PluginException ignore) {
+                } catch (PluginException _) {
                     // Error already logged, ignored here
                 }
             }
@@ -313,7 +313,7 @@ public final class PluginManager {
             if (storage != null) {
                 try {
                     storage.destroy();
-                } catch (Exception ignore) {
+                } catch (Exception _) {
                     // Do nothing
                 }
             }
@@ -428,7 +428,7 @@ public final class PluginManager {
             if (!SYSTEM_PLUGIN.equals(pluginId) && !LOCAL_PLUGIN.equals(pluginId)) {
                 try {
                     unload(pluginId);
-                } catch (PluginException e) {
+                } catch (PluginException _) {
                     LOG.warning("failed to unload " + pluginId + " plugin");
                 }
             }
@@ -439,7 +439,7 @@ public final class PluginManager {
             File file = tempFiles.remove(tempFiles.size() - 1);
             try {
                 file.delete();
-            } catch (Exception ignore) {
+            } catch (Exception _) {
                 // File will be deleted on exit instead
             }
         }

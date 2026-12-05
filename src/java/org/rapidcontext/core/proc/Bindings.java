@@ -294,7 +294,7 @@ public class Bindings {
         for (String name : names) {
             try {
                 args.add(getValue(name, null));
-            } catch (ProcedureException ignore) {
+            } catch (ProcedureException _) {
                 // Ignore missing binding or value
             }
         }
@@ -327,7 +327,7 @@ public class Bindings {
             if (index < 0) {
                 data.add(bind);
             }
-        } catch (UnsupportedOperationException e) {
+        } catch (UnsupportedOperationException _) {
             throw new ProcedureException("cannot modify binding in sealed object");
         }
     }

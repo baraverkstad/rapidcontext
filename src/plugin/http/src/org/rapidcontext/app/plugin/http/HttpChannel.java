@@ -163,7 +163,7 @@ public class HttpChannel extends Channel {
         String url = ((HttpConnection) connection).url();
         try {
             return new URI(url);
-        } catch (URISyntaxException e) {
+        } catch (URISyntaxException _) {
             throw new ProcedureException("invalid URL: " + url);
         }
     }

@@ -407,7 +407,7 @@ public class CallContext extends ThreadContext {
                     Object val = isOmitted ? bindings.getValue(name) : args[pos];
                     callBindings.set(name, Bindings.ARGUMENT, val, null);
                     pos++;
-                } catch (ProcedureException ignore) {
+                } catch (ProcedureException _) {
                     String msg = "missing '" + name + "' (" + (pos + 1) + ") argument";
                     throw new ProcedureException(msg);
                 }

@@ -189,11 +189,11 @@ public class JdbcConnection extends Connection {
         String msg;
         try {
             return (Driver) Type.loader.loadClass(driverClass).getDeclaredConstructor().newInstance();
-        } catch (ClassNotFoundException e) {
+        } catch (ClassNotFoundException _) {
             msg = "couldn't find or load JDBC driver class " + driverClass +
                   ": class not found";
             throw new ConnectionException(msg);
-        } catch (ClassCastException e) {
+        } catch (ClassCastException _) {
             msg = "couldn't load JDBC driver, must be an instance of " +
                   "java.sql.Driver: " + driverClass;
             throw new ConnectionException(msg);

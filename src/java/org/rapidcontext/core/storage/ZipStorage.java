@@ -332,7 +332,7 @@ public class ZipStorage extends Storage {
         public String sha256() {
             try (InputStream input = openStream()) {
                 return BinaryUtil.hashSHA256(input);
-            } catch (NoSuchAlgorithmException | IOException e) {
+            } catch (NoSuchAlgorithmException | IOException _) {
                 return null;
             }
         }

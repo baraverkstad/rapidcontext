@@ -198,7 +198,7 @@ public class Request implements HttpUtil {
         if (request.getCharacterEncoding() == null) {
             try {
                 request.setCharacterEncoding("UTF-8");
-            } catch (UnsupportedEncodingException ignore) {
+            } catch (UnsupportedEncodingException _) {
                 // Do nothing
             }
         }
@@ -306,7 +306,7 @@ public class Request implements HttpUtil {
             if (StringUtils.isEmpty(requestHost)) {
                 try {
                     requestHost = request.getServerName();
-                } catch (NumberFormatException ignore) {
+                } catch (NumberFormatException _) {
                     // FIXME: Bugfix for IPv6 host names in Jetty 6.x
                     requestHost = "127.0.0.1";
                 }

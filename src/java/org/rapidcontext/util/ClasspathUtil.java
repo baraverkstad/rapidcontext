@@ -122,7 +122,7 @@ public final class ClasspathUtil {
             try {
                 JarURLConnection con = (JarURLConnection) url.openConnection();
                 return con.getManifest();
-            } catch (Exception ignore) {
+            } catch (Exception _) {
                 // Ignore errors, return null instead
             }
         }

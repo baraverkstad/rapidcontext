@@ -126,7 +126,7 @@ public abstract class JdbcProcedure extends Procedure {
         Object res = null;
         try (PreparedStatement stmt = prepare(con, cx, bindings)) {
             res = execute(con, stmt, flags.toLowerCase());
-        } catch (SQLException ignore) {
+        } catch (SQLException _) {
             // Do nothing
         }
         return res;

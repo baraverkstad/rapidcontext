@@ -158,7 +158,7 @@ public final class Main {
         app.user = (opts.user != null) ? opts.user : System.getProperty("user.name");
         try {
             app.delay = Integer.parseInt((opts.delay != null) ? opts.delay : "0");
-        } catch (Exception e) {
+        } catch (Exception _) {
             exit(true, "Invalid delay number: " + opts.delay);
         }
         if (app.delay < 0 || app.delay > 3600) {
@@ -195,7 +195,7 @@ public final class Main {
         ServerApplication app = new ServerApplication();
         try {
             app.port = Integer.parseInt((port != null) ? port : "0");
-        } catch (Exception e) {
+        } catch (Exception _) {
             exit(false, "Invalid port number: " + port);
         }
         if (app.port < 0 || app.port > 65535) {

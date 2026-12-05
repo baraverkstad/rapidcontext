@@ -198,7 +198,7 @@ public class ScriptApplication {
                 if (delay > 0) {
                     try {
                         Thread.sleep(delay * 1000L);
-                    } catch (InterruptedException e) {
+                    } catch (InterruptedException _) {
                         break;
                     }
                 }

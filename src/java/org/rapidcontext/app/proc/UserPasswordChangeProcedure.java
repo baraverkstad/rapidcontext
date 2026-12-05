@@ -102,7 +102,7 @@ public class UserPasswordChangeProcedure extends Procedure {
         try {
             AuthHelper.validateLoginToken(token);
             return true;
-        } catch (Exception e) {
+        } catch (Exception _) {
             return false;
         }
     }

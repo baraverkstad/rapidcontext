@@ -187,10 +187,10 @@ public class CmdLineExecProcedure extends Procedure {
                     log(cx, err);
                     exitValue = process.exitValue();
                     break;
-                } catch (IllegalThreadStateException e) {
+                } catch (IllegalThreadStateException _) {
                     try {
                         Thread.sleep(50);
-                    } catch (InterruptedException ignore) {
+                    } catch (InterruptedException _) {
                         // Ignore this exception
                     }
                 }

@@ -108,7 +108,7 @@ public final class ArrayWrapper extends ScriptableObject implements Wrapper {
         case "length":
             return arr.size();
         case "toJSON": // Required for proper JSON serialization
-            return new LambdaFunction(this, name, 0, (cx, scope, thisObj, args) -> {
+            return new LambdaFunction(this, name, 0, (cx, scope, thisObj, _) -> {
                 Object[] values = new Object[arr.size()];
                 for (int i = 0; i < arr.size(); i++) {
                     values[i] = get(i, thisObj);

@@ -372,12 +372,12 @@ public abstract class Connection extends StorableObject {
         if (channel != null) {
             try {
                 channelPool.invalidateObject(channel);
-            } catch (Exception ignore) {
+            } catch (Exception _) {
                 // Attempted pool removal failed
             }
             try {
                 destroyChannel(channel);
-            } catch (Exception ignore) {
+            } catch (Exception _) {
                 // Again, we only tried to cleanup
             }
         }

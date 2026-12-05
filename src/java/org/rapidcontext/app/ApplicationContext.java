@@ -260,7 +260,7 @@ public class ApplicationContext extends Context {
     private void initCaches() {
         Vault.loadAll(storage());
         // FIXME: Why is pre-loading of all types necessary?
-        Type.all(storage()).forEach(o -> { /* Force refresh cached types */ });
+        Type.all(storage()).forEach(_ -> { /* Force refresh cached types */ });
         Interceptor.init(storage());
         // FIXME: Remove singleton environment reference
         set(CX_ENVIRONMENT, Environment.all(storage()).findFirst().orElse(null));
@@ -284,7 +284,7 @@ public class ApplicationContext extends Context {
         scheduler().shutdownNow();
         try {
             scheduler().awaitTermination(10, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
+        } catch (InterruptedException _) {
             LOG.warning("timeout waiting for scheduled/background tasks to terminate");
         }
         remove(Context.CX_SCHEDULER);

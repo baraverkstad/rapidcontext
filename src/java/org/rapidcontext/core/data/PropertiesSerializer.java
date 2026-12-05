@@ -247,7 +247,7 @@ public final class PropertiesSerializer {
         if (!str.isBlank() && StringUtils.isNumeric(str)) {
             try {
                 index = Integer.parseInt(str);
-            } catch (NumberFormatException ignore) {
+            } catch (NumberFormatException _) {
                 // Do nothing here
             }
         }

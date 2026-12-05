@@ -314,7 +314,7 @@ public class JdbcChannel extends Channel {
             if (LOG.isLoggable(Level.FINE)) {
                 LOG.fine(prefix + "done executing statement: " + sql);
             }
-        } catch (SQLException ignore) {
+        } catch (SQLException _) {
             // Do nothing
         }
         return res;
@@ -340,7 +340,7 @@ public class JdbcChannel extends Channel {
                 while (set != null && set.next()) {
                     res.add(set.getString(1));
                 }
-            } catch (SQLException ignore) {
+            } catch (SQLException _) {
                 // Ignore errors on generated keys
             }
             report(startTime, true, null);
@@ -390,7 +390,7 @@ public class JdbcChannel extends Channel {
             if (LOG.isLoggable(Level.FINE)) {
                 LOG.fine(prefix + "done executing query: " + sql);
             }
-        } catch (SQLException ignore) {
+        } catch (SQLException _) {
             // Do nothing
         }
         return res;
@@ -442,7 +442,7 @@ public class JdbcChannel extends Channel {
         } finally {
             try {
                 stmt.close();
-            } catch (SQLException ignore) {
+            } catch (SQLException _) {
                 // Do nothing
             }
         }
@@ -656,11 +656,11 @@ public class JdbcChannel extends Channel {
             case Types.TIMESTAMP:
                 try {
                     return DateUtil.formatIsoDateTime(rs.getTimestamp(column));
-                } catch (SQLException e) {
+                } catch (SQLException _) {
                     try {
                         LOG.info(prefix + "discarded invalid date/time: " +
                                  rs.getString(column));
-                    } catch (Exception ignore) {
+                    } catch (Exception _) {
                         // Nothing here
                     }
                     return null;

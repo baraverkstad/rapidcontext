@@ -210,7 +210,7 @@ public enum TextEncoding {
         if (str != null) {
             try {
                 return URLEncoder.encode(str, "utf8");
-            } catch (UnsupportedEncodingException ignore) {
+            } catch (UnsupportedEncodingException _) {
                 // Nothing here, UTF-8 is supported
             }
         }

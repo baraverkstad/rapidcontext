@@ -81,7 +81,7 @@ public final class ConnectionWrapper extends ScriptableObject implements Wrapper
      * @return the JavaScript function
      */
     private final Function createFunction(Method m) {
-        return new LambdaFunction(this, m.getName(), m.getParameterCount(), (ctx, scope, thisObj, args) -> {
+        return new LambdaFunction(this, m.getName(), m.getParameterCount(), (_, scope, _, args) -> {
             Channel target = ConnectionWrapper.this.channel;
             String signature = target.getConnection().path() + "#" + m.getName();
             for (int i = 0; i < args.length; i++) {

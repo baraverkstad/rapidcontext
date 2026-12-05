@@ -106,7 +106,7 @@ public class ConsoleObject extends ScriptableObject implements Wrapper {
         if (!methods.containsKey(name)) {
             try {
                 final Method m = getClass().getMethod(name, Object[].class);
-                methods.put(name, new LambdaFunction(this, name, 1, (cx, scope, thisObj, args) -> {
+                methods.put(name, new LambdaFunction(this, name, 1, (_, _, _, args) -> {
                     try {
                         return m.invoke(ConsoleObject.this, new Object[] { args });
                     } catch (Exception e) {

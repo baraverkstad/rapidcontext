@@ -120,7 +120,7 @@ public final class SecurityContext {
                 LOG.info("stale authentication one-off number");
                 throw new SecurityException("stale authentication one-off number");
             }
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             LOG.info("invalid authentication one-off number");
             throw new SecurityException("invalid authentication one-off number");
         }

@@ -75,7 +75,7 @@ public final class Token {
             if (JsonSerializer.unserialize(json) instanceof Dict dict) {
                 return dict;
             }
-        } catch (Exception ignore) {
+        } catch (Exception _) {
             // Ignore errors
         }
         return new Dict();

@@ -143,7 +143,7 @@ public interface Binary {
         public String sha256() {
             try (FileInputStream input = new FileInputStream(file)) {
                 return BinaryUtil.hashSHA256(input);
-            } catch (NoSuchAlgorithmException | IOException e) {
+            } catch (NoSuchAlgorithmException | IOException _) {
                 return null;
             }
         }
@@ -227,7 +227,7 @@ public interface Binary {
         public String sha256() {
             try {
                 return BinaryUtil.hashSHA256(data);
-            } catch (NoSuchAlgorithmException e) {
+            } catch (NoSuchAlgorithmException _) {
                 return null;
             }
         }

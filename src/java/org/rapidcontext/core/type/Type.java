@@ -167,14 +167,14 @@ public class Type extends StorableObject {
         }
         try {
             return cls.getConstructor(CONSTRUCTOR_ARGS);
-        } catch (Exception e) {
+        } catch (Exception _) {
             String typeId = dict.get(KEY_TYPE, String.class);
             try {
                 Constructor<?> ctor = cls.getConstructor(new Class<?>[] { Dict.class });
                 LOG.warning("deprecated: " + typeId + " initializer missing " +
                             cls.getName() + "(String, String, Dict) constructor");
                 return ctor;
-            } catch (Exception ex) {
+            } catch (Exception _) {
                 LOG.warning("invalid " + typeId + "initializer: missing " +
                             cls.getName() + "(String, String, Dict) constructor");
                 return null;
@@ -233,7 +233,7 @@ public class Type extends StorableObject {
             }
             try {
                 cls.getConstructor(CONSTRUCTOR_ARGS);
-            } catch (Exception e) {
+            } catch (Exception _) {
                 String msg = "invalid initializer class for " + this +
                              ": no constructor " + cls.getName() +
                              "(String, String, Dict) found";
@@ -293,7 +293,7 @@ public class Type extends StorableObject {
     public Array properties() {
         try {
             return dict.getArray(KEY_PROPERTY);
-        } catch (ClassCastException e) {
+        } catch (ClassCastException _) {
             String msg = this + " contains 'property' attribute that " +
                          "isn't a proper array";
             LOG.warning(msg);

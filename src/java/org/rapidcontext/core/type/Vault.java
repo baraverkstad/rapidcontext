@@ -93,7 +93,7 @@ public abstract class Vault extends StorableObject {
                 String glob = Strings.CS.removeStart(o.toString(), "/");
                 String re = "^" + RegexUtil.fromGlob(glob) + "$";
                 PATHS.add(Pattern.compile(re, Pattern.CASE_INSENSITIVE));
-            } catch (Exception e) {
+            } catch (Exception _) {
                 LOG.warning("invalid path pattern in vault configuration: " + o);
             }
         }

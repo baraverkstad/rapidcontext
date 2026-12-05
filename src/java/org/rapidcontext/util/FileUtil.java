@@ -53,7 +53,7 @@ public final class FileUtil {
     public static File canonical(File file) {
         try {
             return file.getCanonicalFile();
-        } catch (IOException ignore) {
+        } catch (IOException _) {
             return file;
         }
     }
@@ -170,7 +170,7 @@ public final class FileUtil {
     public static void move(File source, File target) throws IOException {
         try {
             Files.move(source.toPath(), target.toPath(), ATOMIC_MOVE, REPLACE_EXISTING);
-        } catch (AtomicMoveNotSupportedException e) {
+        } catch (AtomicMoveNotSupportedException _) {
             copy(source, target);
             delete(source);
         }

@@ -463,7 +463,7 @@ public interface HttpUtil {
                 } else {
                     return new URI(null, href, null).toASCIIString();
                 }
-            } catch (Exception e) {
+            } catch (Exception _) {
                 return href;
             }
         }
@@ -498,7 +498,7 @@ public interface HttpUtil {
                     buffer.append(uri.getFragment());
                 }
                 return buffer.toString();
-            } catch (Exception e) {
+            } catch (Exception _) {
                 return href;
             }
         }
